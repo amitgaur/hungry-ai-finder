@@ -1,0 +1,167 @@
+# Hungry AI Finder — Configuration
+# All tunable parameters. No hardcoded values in code.
+
+# ── Scoring ──────────────────────────────────────────────────────────────
+scoring:
+  weights:
+    waterloo_score: 25
+    startup_struggle_score: 25
+    ai_native_score: 25
+    hunger_score: 25
+  # Half-life for recency decay (days)
+  half_life_days: 45
+  # Window beyond which recency = 0 (days)
+  window_days: 180
+  top_n: 500
+
+# ── GitHub ─────────────────────────────────────────────────────────────────
+github:
+  # GraphQL page size
+  page_size: 25
+  # Max profiles per ingest run
+  max_profiles_per_run: 200
+  # Rate limit settings
+  rate_limit:
+    requests_per_hour: 5000
+    initial_retry_seconds: 1.0
+    max_retry_seconds: 60.0
+
+# ── Web / Search ───────────────────────────────────────────────────────────
+web:
+  # Google search queries to find candidates
+  queries:
+    - 'site:github.com "University of Waterloo" "open to work"'
+    - 'site:github.com "UWaterloo" "looking for"'
+    - 'site:github.com "University of Waterloo" "CS" "2025"'
+    - 'site:github.com "University of Waterloo" "software engineer" "available"'
+    - 'site:github.com "YC W24" OR "YC W25" "Waterloo"'
+    - 'site:github.com "YC" "UWaterloo" "looking for opportunities"'
+  # Max results per query
+  max_results_per_query: 30
+
+# ── AI Stack Signals ────────────────────────────────────────────────────────
+ai_stack:
+  # Libraries / frameworks that count as AI-native
+  libraries:
+    - "langchain"
+    - "llama_index"
+    - "llamaindex"
+    - "vllm"
+    - "ollama"
+    - "autogen"
+    - "crewai"
+    - "semantic-kernel"
+    - "transformers"
+    - "peft"
+    - "guidance"
+    - "instructor"
+    - "litellm"
+  # GitHub topics that count as AI-native
+  topics:
+    - "llm"
+    - "rag"
+    - "fine-tuning"
+    - "vector-db"
+    - "ai-agent"
+    - "autogen"
+    - "ollama"
+    - "llamaindex"
+    - "langchain"
+    - "vllm"
+    - "local-llm"
+  # Deployment platforms
+  deployment_platforms:
+    - "replit"
+    - "railway"
+    - "render"
+    - "vercel"
+    - "fly.io"
+    - "gradio"
+    - "spaces"
+
+# ── Waterloo Signals ────────────────────────────────────────────────────────
+waterloo:
+  keywords:
+    - "university of waterloo"
+    - "uwaterloo"
+    - "waterloo"
+    - "uw"
+  graduation_patterns:
+    - "'26"
+    - "'27"
+    - "'28"
+    - "2026"
+    - "2027"
+    - "2028"
+    - "graduating"
+    - "class of"
+  degree_keywords:
+    - "cs"
+    - "computer science"
+    - "software engineering"
+    - "se"
+    - "math"
+    - "statistics"
+
+# ── Startup Struggle Signals ────────────────────────────────────────────────
+startup:
+  yc_patterns:
+    - "yc"
+    - "y combinator"
+    - "yc w23"
+    - "yc w24"
+    - "yc w25"
+    - "y combinator applicant"
+    - "yc applicant"
+    - "yc reject"
+    - "yc accepted"
+  ex_founder_patterns:
+    - "ex-founder"
+    - "previously founded"
+    - "former founder"
+    - "co-founder"
+    - "founder"
+  seeking_role_patterns:
+    - "looking for first engineering role"
+    - "seeking opportunities"
+    - "open to work"
+    - "looking for work"
+    - "seeking a role"
+    - "available for hire"
+    - "seeking employment"
+
+# ── Hunger / Availability Signals ──────────────────────────────────────────
+hunger:
+  availability_keywords:
+    - "open to work"
+    - "seeking"
+    - "looking for"
+    - "available"
+    - "available to hire"
+    - "actively looking"
+    - "seeking opportunities"
+    - "seeking roles"
+  # Days threshold for "active" (last commit)
+  active_threshold_days: 60
+
+# ── Storage ────────────────────────────────────────────────────────────────
+storage:
+  db_path: "hungry_ai_finder.db"
+  retention_days: 90
+
+# ── Output ─────────────────────────────────────────────────────────────────
+output:
+  csv_columns:
+    - "name"
+    - "handle"
+    - "github_url"
+    - "email"
+    - "location"
+    - "bio_excerpt"
+    - "total_score"
+    - "waterloo_score"
+    - "startup_score"
+    - "ai_native_score"
+    - "hunger_score"
+    - "top_signals"
+    - "last_active_days_ago"
